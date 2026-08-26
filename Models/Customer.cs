@@ -13,6 +13,8 @@ namespace BankManagementSystem.Models
         public string? PhoneNumber { get; set; }
         public int NationalId { get; set; }
         public DateOnly DateOfBirth { get; set; }
-        // category
+        public string? CustomerType { get; set; }
+        public ICollection<Account> Accounts { get; set; } = new List<Account>();
+
     }
 }

@@ -22,6 +22,21 @@ namespace BankManagementSystem.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("AccountCustomer", b =>
+                {
+                    b.Property<int>("AccountsAccountNumber")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CustomersId")
+                        .HasColumnType("int");
+
+                    b.HasKey("AccountsAccountNumber", "CustomersId");
+
+                    b.HasIndex("CustomersId");
+
+                    b.ToTable("AccountCustomer");
+                });
+
             modelBuilder.Entity("BankManagementSystem.Models.Account", b =>
                 {
                     b.Property<int>("AccountNumber")
@@ -34,6 +49,9 @@ namespace BankManagementSystem.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("BranchId")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("CurrentBalance")
                         .HasColumnType("decimal(18,2)");
 
@@ -41,6 +59,8 @@ namespace BankManagementSystem.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("AccountNumber");
+
+                    b.HasIndex("BranchId");
 
                     b.ToTable("Accounts");
                 });
@@ -56,6 +76,9 @@ namespace BankManagementSystem.Migrations
                     b.Property<string>("Address")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("ManagerId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
@@ -64,7 +87,10 @@ namespace BankManagementSystem.Migrations
 
                     b.HasKey("Code");
 
-                    b.ToTable("Branchs");
+                    b.HasIndex("ManagerId")
+                        .IsUnique();
+
+                    b.ToTable("Branches");
                 });
 
             modelBuilder.Entity("BankManagementSystem.Models.Customer", b =>
@@ -76,6 +102,9 @@ namespace BankManagementSystem.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Address")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CustomerType")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateOnly>("DateOfBirth")
@@ -96,6 +125,30 @@ namespace BankManagementSystem.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Customers");
+                });
+
+            modelBuilder.Entity("BankManagementSystem.Models.CustomerAccount", b =>
+                {
+                    b.Property<int>("AccountId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("AccountStatus")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("OwnershipStartDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("OwnershipType")
+                        .HasColumnType("int");
+
+                    b.HasKey("AccountId", "CustomerId");
+
+                    b.HasIndex("CustomerId");
+
+                    b.ToTable("CustomerAccounts");
                 });
 
             modelBuilder.Entity("BankManagementSystem.Models.Manager", b =>
@@ -131,6 +184,9 @@ namespace BankManagementSystem.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TransactionNumber"));
 
+                    b.Property<int>("AccountId")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("Amount")
                         .HasColumnType("decimal(18,2)");
 
@@ -146,7 +202,92 @@ namespace BankManagementSystem.Migrations
 
                     b.HasKey("TransactionNumber");
 
+                    b.HasIndex("AccountId");
+
                     b.ToTable("Transactions");
+                });
+
+            modelBuilder.Entity("AccountCustomer", b =>
+                {
+                    b.HasOne("BankManagementSystem.Models.Account", null)
+                        .WithMany()
+                        .HasForeignKey("AccountsAccountNumber")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BankManagementSystem.Models.Customer", null)
+                        .WithMany()
+                        .HasForeignKey("CustomersId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("BankManagementSystem.Models.Account", b =>
+                {
+                    b.HasOne("BankManagementSystem.Models.Branch", "Branch")
+                        .WithMany("Accounts")
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Branch");
+                });
+
+            modelBuilder.Entity("BankManagementSystem.Models.Branch", b =>
+                {
+                    b.HasOne("BankManagementSystem.Models.Manager", "BranchManager")
+                        .WithOne("Branch")
+                        .HasForeignKey("BankManagementSystem.Models.Branch", "ManagerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("BranchManager");
+                });
+
+            modelBuilder.Entity("BankManagementSystem.Models.CustomerAccount", b =>
+                {
+                    b.HasOne("BankManagementSystem.Models.Account", "Account")
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BankManagementSystem.Models.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Account");
+
+                    b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("BankManagementSystem.Models.Transaction", b =>
+                {
+                    b.HasOne("BankManagementSystem.Models.Account", "Account")
+                        .WithMany("Transactions")
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Account");
+                });
+
+            modelBuilder.Entity("BankManagementSystem.Models.Account", b =>
+                {
+                    b.Navigation("Transactions");
+                });
+
+            modelBuilder.Entity("BankManagementSystem.Models.Branch", b =>
+                {
+                    b.Navigation("Accounts");
+                });
+
+            modelBuilder.Entity("BankManagementSystem.Models.Manager", b =>
+                {
+                    b.Navigation("Branch")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

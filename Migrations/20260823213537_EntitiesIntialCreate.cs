@@ -27,7 +27,7 @@ namespace BankManagementSystem.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Branchs",
+                name: "Branches",
                 columns: table => new
                 {
                     Code = table.Column<int>(type: "int", nullable: false)
@@ -38,7 +38,7 @@ namespace BankManagementSystem.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Branchs", x => x.Code);
+                    table.PrimaryKey("PK_Branches", x => x.Code);
                 });
 
             migrationBuilder.CreateTable(
@@ -99,7 +99,7 @@ namespace BankManagementSystem.Migrations
                 name: "Accounts");
 
             migrationBuilder.DropTable(
-                name: "Branchs");
+                name: "Branches");
 
             migrationBuilder.DropTable(
                 name: "Customers");

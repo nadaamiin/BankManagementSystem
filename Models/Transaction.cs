@@ -11,6 +11,7 @@ namespace BankManagementSystem.Models
         public decimal Amount { get; set; }
         public string TransactionType { get; set; } = string.Empty;
         public string? Note { get; set; }
-
+        public int AccountId { get; set; }
+        public Account Account { get; set; } = null!;
     }
 }

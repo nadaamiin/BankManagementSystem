@@ -11,5 +11,6 @@ namespace BankManagementSystem.Models
         public string? Email { get; set; }
         public DateOnly HireDate { get; set; }
         public string? PhoneNumber { get; set; }
+        public Branch Branch { get; set; } = null!;
     }
 }

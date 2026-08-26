@@ -10,5 +10,9 @@ namespace BankManagementSystem.Models
         public decimal CurrentBalance { get; set; }
         public string AccountType { get; set; } = string.Empty;
         public DateTime OpeningDate { get; set; }
+        public int BranchId { get; set; }
+        public Branch Branch { get; set; } = null!;
+        public ICollection<Transaction> Transactions { get; set; } = new List<Transaction>();
+        public ICollection<Customer> Customers { get; set; } = new List<Customer>();
     }
 }

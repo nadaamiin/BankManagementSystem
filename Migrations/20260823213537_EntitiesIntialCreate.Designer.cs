@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BankManagementSystem.Migrations
 {
     [DbContext(typeof(BankDbContext))]
-    [Migration("20260823213438_EntitiesIntialCreate")]
+    [Migration("20260823213537_EntitiesIntialCreate")]
     partial class EntitiesIntialCreate
     {
         /// <inheritdoc />
@@ -67,7 +67,7 @@ namespace BankManagementSystem.Migrations
 
                     b.HasKey("Code");
 
-                    b.ToTable("Branchs");
+                    b.ToTable("Branches");
                 });
 
             modelBuilder.Entity("BankManagementSystem.Models.Customer", b =>
