@@ -27,6 +27,14 @@ namespace BankManagementSystem.Context
             modelBuilder.Entity<Account>()
                 .HasKey(key => key.AccountNumber);
 
+            modelBuilder.Entity<Account>()
+                .Property(a => a.AccountNumber)
+                .ValueGeneratedNever();
+
+            modelBuilder.Entity<Branch>()
+                .Property(b => b.Code)
+                .ValueGeneratedNever();
+
             modelBuilder.Entity<Transaction>()
                 .HasKey(key => key.TransactionNumber);
 

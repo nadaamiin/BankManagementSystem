@@ -6,7 +6,7 @@ namespace BankManagementSystem.Models
 {
     public class Branch
     {
-        public int Code { get; set; }
+        public string Code { get; set; } = string.Empty;
         public string? Name { get; set; }
         public string? Address { get; set; }
         public string? PhoneNumber { get; set; }

@@ -18,8 +18,8 @@ namespace BankManagementSystem.Models
     {
         public int CustomerId { get; set; }
         public int AccountId { get; set; }
-        public Customer Customer { get; set; }
-        public Account Account { get; set; }
+        public required Customer Customer { get; set; }
+        public required Account Account { get; set; }
         public DateTime OwnershipStartDate { get; set; }
         public OwnershipType? OwnershipType { get; set; }
         public AccountStatus AccountStatus { get; set; }
